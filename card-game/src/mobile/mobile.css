@@ -1,0 +1,30 @@
+/* Estilos SOLO de la versión móvil: este archivo únicamente se carga desde MobileApp.jsx, y las reglas globales cuelgan de html.m-root. */
+html.m-root, html.m-root body { height: 100%; overflow: hidden; overscroll-behavior: none; -webkit-text-size-adjust: 100%; }
+html.m-root body { -webkit-tap-highlight-color: transparent; -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; touch-action: manipulation; }
+html.m-root input { -webkit-user-select: text; user-select: text; font-size: 16px; } /* 16 px: iOS no hace zoom al enfocar */
+html.m-root button { touch-action: manipulation; }
+html.m-root ::-webkit-scrollbar { display: none; }
+html.m-root * { scrollbar-width: none; }
+
+/* Pantalla completa respetando muescas y barra de gestos */
+.m-screen { position: fixed; inset: 0; height: 100dvh; display: flex; flex-direction: column; overflow: hidden;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
+.m-scroll { overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
+.m-hscroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; scroll-snap-type: x proximity; }
+.m-snap > * { scroll-snap-align: center; }
+.m-press { transition: transform .12s ease-out, filter .12s; }
+.m-press:active:not(:disabled) { transform: scale(.96); filter: brightness(1.15); }
+
+/* Suelo simple (sin perspectiva 3D: ahorra GPU y batería) */
+.m-floor { position: absolute; inset: 0; pointer-events: none; z-index: 0;
+  background: radial-gradient(ellipse at 50% 55%, rgba(39,40,80,.9) 0%, rgba(18,18,42,.6) 55%, transparent 80%),
+    repeating-linear-gradient(0deg, rgba(127,245,255,.045) 0 1px, transparent 1px 40px), repeating-linear-gradient(90deg, rgba(127,245,255,.045) 0 1px, transparent 1px 40px); }
+
+/* Móvil girado: el juego es vertical */
+.m-rotate { display: none; position: fixed; inset: 0; z-index: 200; background: #06060f; align-items: center; justify-content: center; flex-direction: column; gap: 12px; text-align: center; padding: 24px; }
+@media (orientation: landscape) and (max-height: 500px) { .m-rotate { display: flex; } }
+@keyframes m-spin-phone { 0%, 30% { transform: rotate(-90deg); } 70%, 100% { transform: rotate(0deg); } }
+.m-phone { animation: m-spin-phone 2.4s ease-in-out infinite alternate; }
+
+/* Pulsación larga sobre cartas (ui/hold.jsx): sin menú contextual ni arrastre nativo de imagen, para que el gesto sea nuestro */
+.m-screen img { -webkit-touch-callout: none; -webkit-user-drag: none; }

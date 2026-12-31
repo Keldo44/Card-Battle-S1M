@@ -1,0 +1,13 @@
+.opening { position: fixed; inset: 0; z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; background: #0f101a; cursor: pointer; user-select: none; touch-action: none; transition: opacity var(--fade) ease; }
+.opening.is-out { opacity: 0; }
+.opening h1 { margin: 0; font: 700 clamp(44px, 12vw, 108px)/1 'Chakra Petch', system-ui, sans-serif; animation: op-title .8s .9s cubic-bezier(.2,.9,.2,1) both; }
+.opening p, .opening button { margin: 0; min-height: 24px; color: #a3a3a3; }
+.opening button { padding: 12px 20px; border: 1px solid #7ff5ff; border-radius: 8px; }
+.opening-cards { position: relative; width: 90px; height: 130px; }
+.opening-cards i { position: absolute; inset: 0; border: 2px solid #7ff5ff; border-radius: 10px; background: repeating-linear-gradient(45deg, #1a1b3a 0 8px, #272850 8px 16px); transform-origin: 50% 120%; animation: op-deal .9s .2s cubic-bezier(.2,.9,.2,1) both; }
+.opening-cards i:nth-child(1) { --r: -22deg; } .opening-cards i:nth-child(2) { --r: 0deg; } .opening-cards i:nth-child(3) { --r: 22deg; }
+.opening-cards i { transform: rotate(var(--r)); }
+@keyframes op-deal { from { opacity: 0; transform: translateY(60px) rotate(0); } }
+@keyframes op-title { from { opacity: 0; transform: scale(1.25); } }
+.opening.is-skipped h1, .opening.is-skipped i { animation: none; }
+@media (prefers-reduced-motion: reduce) { .opening h1, .opening-cards i { animation: none; } }

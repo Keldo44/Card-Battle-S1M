@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* La app ya es oscura: que el navegador no le aplique su «modo oscuro automático» (recolorea fondos y degradados) */
+:root { color-scheme: dark; }
+button { forced-color-adjust: none; }
+
+body {
+  margin: 0; color: #fff; font-family: 'Inter Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased;
+  background: radial-gradient(ellipse at 50% -10%, #1a1b3a 0%, #0a0a16 55%, #05050a 100%) fixed;
+}
+/* Etiquetas de estado bajo la vida: nunca se recortan (se parten en varias líneas si hace falta) */
+.chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; line-height: 1.35; white-space: nowrap; }
+::-webkit-scrollbar { width: 8px; } ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 8px; }
+:focus-visible { outline: 2px solid #7ff5ff; outline-offset: 2px; }
+
+/* Suelo 2.5D: plano inclinado decorativo, detrás de las cartas (sin preserve-3d → sin recortes). */
+.floor {
+  position: absolute; inset: 0; margin: 0 auto; width: 100%; z-index: 0; pointer-events: none;
+  transform: perspective(1000px) rotateX(50deg); transform-origin: 50% 55%;
+  border-radius: 36px; border: 2px solid rgba(168, 85, 247, .45);
+  background:
+    repeating-linear-gradient(0deg, rgba(127,245,255,.06) 0 1px, transparent 1px 48px),
+    repeating-linear-gradient(90deg, rgba(127,245,255,.06) 0 1px, transparent 1px 48px),
+    radial-gradient(ellipse at 50% 45%, #272850 0%, #12122a 55%, #0a0a18 100%);
+  box-shadow: 0 50px 80px -30px rgba(0,0,0,.9), inset 0 0 70px rgba(127,245,255,.08);
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Flotar suave de la carta en el campo (en un div propio para no chocar con las transformaciones de framer-motion) */
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+.bob { animation: bob 3.2s ease-in-out infinite; will-change: transform; }
+
+body { overflow: hidden; }
+
+/* Confeti con CSS puro (solo transform → compositor, sin JS por fotograma) */
+@keyframes confetti-fall { to { transform: translate3d(var(--dx, 0), 105vh, 0) rotate(var(--rot, 540deg)); } }
+.confetti { position: absolute; top: -20px; width: 8px; height: 12px; border-radius: 2px; animation: confetti-fall linear infinite; will-change: transform; }
+
+/* Insignia ×N del constructor de mazo: pequeño «pop» al cambiar (solo transform) */
+@keyframes pop { 0% { transform: scale(.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.pop { animation: pop .22s ease-out; }
+
+/* Anillo que late en el nivel disponible del mapa (solo transform + opacity) */
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.55); opacity: 0; } }
+.pulse-ring { animation: pulse-ring 1.6s ease-out infinite; pointer-events: none; }
+
+/* ───────────── Casino + evento legendario (solo transform/opacity → compositor) ───────────── */
+/* polvo dorado / brasas que suben */
+@keyframes drift-up { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 12% { opacity: var(--o, .8); } 100% { transform: translate3d(var(--dx, 0), -112vh, 0); opacity: 0; } }
+.dust { position: absolute; bottom: -14px; border-radius: 50%; animation: drift-up linear infinite; will-change: transform, opacity; }
+/* destello de 4 puntas que titila */
+@keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.15) rotate(0deg); } 45%, 55% { opacity: 1; transform: scale(1) rotate(60deg); } }
+.twinkle { animation: twinkle var(--t, 2.4s) ease-in-out var(--d, 0s) infinite; will-change: transform, opacity; }
+.star4 { clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%); }
+/* rayos divinos: dos capas que giran en sentidos opuestos */
+@keyframes ray-spin { to { transform: rotate(360deg); } }
+.god-rays { position: absolute; left: 50%; top: 50%; width: 150vmax; height: 150vmax; margin: -75vmax 0 0 -75vmax; border-radius: 50%; animation: ray-spin var(--spin, 70s) linear infinite; will-change: transform;
+  background: repeating-conic-gradient(from 0deg, rgba(253,224,71,.34) 0deg 3deg, transparent 3deg 10deg, rgba(255,247,194,.18) 10deg 11.5deg, transparent 11.5deg 22deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 16%, transparent 46%); mask-image: radial-gradient(circle, #000 0%, rgba(0,0,0,.6) 16%, transparent 46%); }
+.god-rays.b { --spin: 110s; animation-direction: reverse; opacity: .75; background: repeating-conic-gradient(from 7deg, rgba(251,191,36,.26) 0deg 1.4deg, transparent 1.4deg 7deg); }
+/* haces de luz que se mecen desde arriba */
+@keyframes beam-sway { 0%, 100% { transform: rotate(var(--r0, -4deg)); } 50% { transform: rotate(var(--r1, 4deg)); } }
+.beam { position: absolute; top: -8%; height: 125%; transform-origin: 50% 0; animation: beam-sway var(--sw, 7s) ease-in-out var(--sd, 0s) infinite; mix-blend-mode: screen; will-change: transform;
+  background: linear-gradient(180deg, rgba(255,247,194,.5), rgba(253,224,71,.14) 55%, transparent 92%); clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%); }
+/* brillo que recorre un texto */
+@keyframes shine-x { from { background-position: 200% 0; } to { background-position: -100% 0; } }
+.shine-text { background-size: 220% 100%; animation: shine-x 3.2s linear infinite; }
+/* latido suave (halos de mesa) */
+@keyframes halo-breathe { 0%, 100% { opacity: .55; transform: scale(1); } 50% { opacity: 1; transform: scale(1.06); } }
+.halo-breathe { animation: halo-breathe 3.4s ease-in-out infinite; }
+/* ficha dorada que gira al ganar */
+@keyframes coin-fall { 0% { transform: translate3d(0, -12vh, 0) rotateY(0); opacity: 0; } 10% { opacity: 1; } 100% { transform: translate3d(var(--dx, 0), 105vh, 0) rotateY(1080deg); opacity: 1; } }
+.coin-fall { position: absolute; top: 0; animation: coin-fall var(--t, 2.2s) cubic-bezier(.3,.1,.7,1) var(--d, 0s) both; will-change: transform; }
+/* ───────────── Evento legendario v23: todo transform/opacity, capas pequeñas, sin máscaras ni mezclas ───────────── */
+@keyframes leg-shake { 0%, 28% { transform: translate3d(0,0,0); } 36% { transform: translate3d(-2px,1px,0); } 44% { transform: translate3d(2px,-1px,0); } 52% { transform: translate3d(-3px,2px,0); } 60% { transform: translate3d(3px,-2px,0); } 68% { transform: translate3d(-5px,3px,0); } 74% { transform: translate3d(6px,-3px,0); } 80% { transform: translate3d(-6px,2px,0); } 86% { transform: translate3d(4px,-2px,0); } 92% { transform: translate3d(-2px,1px,0); } 100% { transform: translate3d(0,0,0); } }
+.leg-shake { animation: leg-shake 1.5s linear 1 both; will-change: transform; }
+.leg-rays { position: absolute; left: 50%; top: 46%; width: 100vmax; height: 100vmax; margin: -50vmax 0 0 -50vmax; border-radius: 50%; transform: translateZ(0);
+  background: repeating-conic-gradient(from 0deg, rgba(253,224,71,.34) 0deg 3deg, transparent 3deg 10deg, rgba(255,247,194,.18) 10deg 11.5deg, transparent 11.5deg 22deg); }
+.leg-rays-spin { animation: ray-spin 80s linear infinite; will-change: transform; }
+.leg-beam { position: absolute; top: -8%; height: 125%; transform-origin: 50% 0; background: linear-gradient(180deg, rgba(255,247,194,.42), rgba(253,224,71,.12) 55%, transparent 92%); clip-path: polygon(41% 0, 59% 0, 100% 100%, 0 100%); }
+.leg-beam-sway { animation: beam-sway var(--sw, 7s) ease-in-out var(--sd, 0s) infinite; will-change: transform; }
+@keyframes leg-pulse { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
+.leg-pulse { animation: leg-pulse 2.4s ease-in-out infinite; will-change: opacity; }
+@keyframes leg-sweep { 0% { transform: translate3d(-120%, 0, 0); } 38%, 100% { transform: translate3d(420%, 0, 0); } }
+.leg-sweep { position: absolute; top: 0; bottom: 0; left: 0; width: 33%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.7), transparent); animation: leg-sweep 2.9s ease-out 3.2s infinite; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { .dust, .twinkle, .god-rays, .beam, .shine-text, .halo-breathe, .coin-fall, .leg-shake, .leg-rays-spin, .leg-beam-sway, .leg-pulse, .leg-sweep { animation: none !important; } .twinkle { opacity: .8; } }
+
+/* Sobres (PackSelect): brillo que barre el envoltorio (solo transform → compositor) y chispas de la apertura */
+@keyframes pack-shine { 0% { transform: translateX(-140%) skewX(-18deg); } 55%, 100% { transform: translateX(420%) skewX(-18deg); } }
+.pack-shine { left: 0; pointer-events: none; background: linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent); animation: pack-shine 3.4s ease-in-out infinite; will-change: transform; }
+@keyframes pack-hint { 0%, 100% { transform: translateY(0); opacity: .55; } 50% { transform: translateY(-6px); opacity: 1; } }
+.pack-hint { animation: pack-hint 1.6s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pack-shine, .pack-hint { animation: none !important; } }

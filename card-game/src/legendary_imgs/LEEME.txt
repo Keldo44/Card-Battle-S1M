@@ -1,0 +1,7 @@
+CARTAS LEGENDARIAS
+Deja aquí el sprite único de cada legendaria con el nombre  <id>.png  (también .webp, .svg o .gif), con las mismas proporciones que una carta normal.
+Cada legendaria se declara en  src/data/legendary.js  (LEGENDARIES):  { id, base, name, title }
+  · id    → nombre del archivo sin extensión   (leg_01  →  leg_01.png)
+  · base  → id de la carta NORMAL en la que se camufla (ej. '01'). Al salir esa carta en un sobre hay LEGENDARY.CHANCE de que sea la legendaria.
+  · name / title → texto del evento de apertura.
+Ejemplo incluido: leg_01.svg (marcador de posición) camuflada en la carta 01. Sustitúyelo por tu ilustración.

@@ -1,0 +1,4 @@
+Copia aquí TODAS tus cartas (PNG) en una sola carpeta, con el MISMO nombre de archivo que tienen ahora:
+  01.png … 40.png, 45.png … 78.png, 45-1.png … 58-1.png, Carta-11.png, Carta-12.png, Carta-16.png, Carta-25.png, Carta-30.png, Carta-35.png
+El catálogo (src/data/cards.js) enlaza cada carta por su NOMBRE DE ARCHIVO. El juego solo usa las que encuentre (puedes probar con unas pocas).
+Comprueba que coinciden con:  npm run check:cards

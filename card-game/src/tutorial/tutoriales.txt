@@ -1,0 +1,150 @@
+# ═════════════════════════════════════════════════════════════════════════════
+#  TUTORIALES — ESTE ES EL ÚNICO ARCHIVO QUE HAY QUE TOCAR PARA CAMBIAR TEXTOS
+#  Se puede editar con cualquier editor de texto. No hace falta saber programar.
+# ═════════════════════════════════════════════════════════════════════════════
+#
+#  FORMATO
+#    · Las líneas que empiezan por #  son comentarios (se ignoran), igual que las vacías.
+#    · [nombre]   abre una PÁGINA (una pantalla del juego). Las líneas siguientes son su diálogo, por orden.
+#    · Cada línea de diálogo es:
+#
+#          persona: lo que dice
+#          persona: lo que dice -> punto
+#
+#      persona → clave del personaje (ver [personajes] abajo)
+#      punto   → (opcional) zona de la pantalla que se ilumina mientras habla. Ver la lista de puntos.
+#                Sin «-> punto» el personaje solo habla y no se ilumina nada.
+#
+#  CÓMO SE VE
+#    Un cuadro de diálogo flota por encima de la pantalla y el punto se marca con un borde que brilla.
+#    La pantalla de debajo NO se mueve, NO se oscurece y NO se modifica. Los clics de la página quedan
+#    bloqueados mientras dura (cada clic solo avanza el diálogo; «Saltar tutorial» o Esc lo cierran).
+#
+#  CUÁNDO SALTA
+#    La primera vez que cada cuenta abre esa página (el servidor recuerda cuáles ha visto).
+#
+#  PÁGINAS DISPONIBLES (y cuándo salta cada una)
+#    menu              menú principal
+#    deckbuilder       constructor de mazos
+#    game              al entrar por primera vez en una partida (contra IA, online, campaña o rogue)
+#    rogue             pantalla de inicio del Rogue (cómo funciona una run)
+#    shop              tienda
+#    casino            vestíbulo del casino
+#    casino_roulette   mesa de ruleta
+#    casino_blackjack  mesa de blackjack
+#    casino_fights     apuestas a combates
+#
+#  PUNTOS DISPONIBLES (zonas que se pueden iluminar)
+#    menú:       menu-play · profile · deck · casino
+#    rogue:      rogue-title · rogue-best · rogue-start
+#    partida:    game-turn · game-hint · game-rival · game-mine · game-hand · game-info
+#    casino:     casino-coins · casino-modes
+#    ruleta:     roulette-chips · roulette-board · roulette-spin
+#    blackjack:  bj-table · bj-actions
+#    apuestas:   fight-odds · fight-bet
+#  (Un punto nuevo solo requiere añadir data-tut="nombre" al elemento en el código; ver README.)
+#
+#  Un personaje o un punto mal escrito NO rompe el juego: esa línea se ignora y el error sale en la consola
+#  del navegador (y las pruebas automáticas fallan avisando de la línea).
+# ═════════════════════════════════════════════════════════════════════════════
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  PERSONAJES      clave | nombre que se muestra | id de su carta | emoji de reserva
+#  El retrato es la imagen de su carta. Si pones un archivo  src/tutorial_imgs/<clave>.png  se usa ese.
+# ─────────────────────────────────────────────────────────────────────────────
+[personajes]
+ivan     | Iván     | 09     | 🍹
+ian      | Ian      | 19     | 🕴️
+carlos   | Carlos   | 27     | 🎯
+gonzalo  | Gonzalo  | 56-1   | 💪
+mario    | Mario    | 57-1   | 🐉
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  MENÚ PRINCIPAL — Iván
+# ─────────────────────────────────────────────────────────────────────────────
+[menu]
+ivan: ¡Hola! Soy Iván, el de Víbora. Te enseño esto en un minuto, ¡prometido!
+ivan: Aquí eliges cómo jugar: solo contra la IA, o contra otra persona por Internet. -> menu-play
+ivan: Arriba tienes tu perfil: tus monedas, la tienda de cartas y el botón para cerrar sesión. -> profile
+ivan: Con el constructor de mazo eliges qué cartas llevas a combate. Solo puedes usar las que ya has conseguido. -> deck
+ivan: Las monedas se ganan venciendo combates: contra la IA, en la campaña, en el Rogue y online. Con ellas compras sobres en la tienda.
+ivan: Y si te sobran monedas… hay un sitio al que los valientes van a probar suerte. 🎡 -> casino
+ivan: ¡Eso es todo! Cuando abras otra pantalla por primera vez, alguien te explicará cómo va. ¡Suerte!
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  CONSTRUCTOR DE MAZOS — Carlos
+# ─────────────────────────────────────────────────────────────────────────────
+[deckbuilder]
+carlos: Soy Carlos. Aquí decides con qué cartas peleas: hay que ir en modo tryhard.
+carlos: Necesitas varios personajes distintos como mínimo y hay un máximo de cartas. Tampoco puedes llevar más copias de las que tienes.
+carlos: Si una carta sale con silueta y «No conseguida», es que aún no es tuya. Se consigue en la tienda, o con suerte en un sobre.
+carlos: Si no guardas ningún mazo, el juego te pone uno aleatorio de tu álbum. ¡A construir!
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  PARTIDA — Gonzalo y Mario (se alternan). Salta la primera vez que entras en cualquier partida.
+# ─────────────────────────────────────────────────────────────────────────────
+[game]
+gonzalo: ¡Ey! Soy Gonzalo, y este es Mario. Te explicamos cómo va una partida antes de que empiece lo bueno.
+mario: Gana quien tumbe a 3 cartas del rival. Cada vez que una de las tuyas cae, te toca sacar otra de la mano.
+gonzalo: Aquí arriba te dice de quién es el turno. Cuando brille «Tu turno», te toca mover. -> game-turn
+mario: Y justo al lado te va chivando qué puedes hacer en cada momento. Si dudas, míralo. -> game-hint
+gonzalo: Esa es la carta del rival. Pasa el ratón (o mantén pulsado en el móvil) por encima de cualquiera para verla en grande. -> game-rival
+mario: Esta es la tuya. Púlsala y se abre el menú de acciones: atacar, defender, usar un objeto, cambiar de carta o pasar. -> game-mine
+gonzalo: Ojo con los tipos: Autista gana a Víbora, Víbora gana a FFF y FFF gana a Autista. Con ventaja pegas 2 de más; con desventaja, 2 de menos.
+mario: Abajo tienes tu mano: personajes de repuesto y objetos. Los objetos se usan al instante, y cambiar de personaje te gasta la acción. -> game-hand
+gonzalo: Aquí ves tus bajas y cuántas cartas te quedan en el mazo. -> game-info
+mario: Algunos personajes tienen habilidad propia: léela antes de usarla. ¡Y no te rindas!
+gonzalo: ¡A por ellos!
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  ROGUE — Mario y Gonzalo. Salta la primera vez que abres el Rogue (sustituye a las antiguas tarjetas de «cómo se juega»).
+# ─────────────────────────────────────────────────────────────────────────────
+[rogue]
+mario: ¡Eh! Soy Mario. Esto es el Rogue: una sola run de 15 combates seguidos. -> rogue-title
+gonzalo: Empiezas con UN personaje. Tras cada combate eliges 1 de 3 estancias: reclutar, forjar, duplicar, eliminar, cambiar o conseguir mejoras.
+mario: Desde el piso 3 cada enemigo lleva una mejora. Te la anuncian antes de pelear, así que ve preparado.
+gonzalo: Los jefes esperan en los pisos 5, 10 y 15. Son los más duros.
+mario: Y solo tienes una vida: si pierdes un combate, la run se acaba. Se guarda sola, así que puedes dejarla y seguir otro día.
+gonzalo: Cuando estés listo, pulsa «Empezar run». ¡Suerte! -> rogue-start
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  TIENDA — Iván
+# ─────────────────────────────────────────────────────────────────────────────
+[shop]
+ivan: Esta es la tienda. Cada producto muestra su precio y sus cartas salen completamente al azar.
+ivan: Cada carta cuesta lo mismo y tiene la misma probabilidad: el sobre solo te ahorra clics.
+ivan: Al abrir un sobre las cartas se descubren una a una. Con «Saltar» ves directamente el resumen. ¡Y atento: algunas esconden sorpresas! ✨
+
+
+# ─────────────────────────────────────────────────────────────────────────────
+#  CASINO — Ian (el casino es suyo)
+# ─────────────────────────────────────────────────────────────────────────────
+[casino]
+ian: Pasa, pasa… Bienvenido a mi casino. Soy Ian, el dueño. Aquí se juega con monedas de verdad: las tuyas.
+ian: Ese es tu saldo. Todo lo que apuestes sale de ahí y todo lo que ganes entra ahí. -> casino-coins
+ian: Tengo tres mesas: la ruleta, las apuestas a combates y el blackjack. -> casino-modes
+ian: Una regla de oro de la casa: apuesta solo lo que puedas permitirte perder. La casa siempre tiene algo de ventaja, así que juega por diversión.
+
+[casino_roulette]
+ian: La ruleta europea: 37 casillas, del 0 al 36. Un solo cero, que para eso soy un caballero.
+ian: Elige el valor de la ficha y marca dónde apuestas. Puedes poner varias apuestas a la vez. -> roulette-chips
+ian: Los números pagan 35 a 1. Rojo/negro, par/impar y bajo/alto pagan 1 a 1. Docenas y columnas, 2 a 1. -> roulette-board
+ian: Ah, y el cero es verde: si apuestas a rojo y sale el 0, la apuesta es mía. Esa es mi pequeña ventaja.
+ian: Cuando estés listo, pulsa «Girar». -> roulette-spin
+
+[casino_blackjack]
+ian: Blackjack: acércate a 21 sin pasarte. Figuras valen 10 y el as vale 11 o 1.
+ian: Yo reparto: tú ves tus cartas y una mía. La otra está boca abajo hasta que termines. -> bj-table
+ian: Pedir carta, plantarte o doblar (solo con 9, 10 u 11). Yo siempre me planto con 17 o más. -> bj-actions
+ian: Un as y un rey a la primera es un blackjack natural: se paga 3 a 2. Si yo también lo tengo, empatamos.
+
+[casino_fights]
+ian: Apuestas a combates: dos personajes se pelean, cada uno dirigido por una IA con su propio estilo.
+ian: Cada luchador tiene su cuota. Cuanto más débil, más paga si gana. Una cuota de 1:20 significa que paga 20 veces lo apostado… pero casi nunca gana. -> fight-odds
+ian: Elige a tu favorito, pon tu apuesta y mira la pelea. ¡Sin trampas! -> fight-bet

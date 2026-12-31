@@ -1,0 +1,23 @@
+SONIDO DEL JUEGO
+================
+Todos los sonidos viven en  src/audio/files/<id>.(mp3|ogg|wav).
+Los .wav que hay ahora son PLACEHOLDERS generados por código (npm run sounds). Para poner uno de verdad:
+  1. Suelta en src/audio/files/ un archivo con el MISMO NOMBRE que el id (p. ej. hit.mp3; la música va en files/music/).
+  2. Si hay varios formatos del mismo id, gana mp3 > ogg > wav. No hay que tocar código.
+  Música: usa bucles que enlacen bien. music_battle y music_tension deben tener el MISMO tempo y duración (suenan a la vez y se funden).
+
+PLAYLIST: suelta canciones en src/audio/files/music/ (título y volumen opcionales en playlist.js). Cada partida o ronda elige una al azar sin repetir la anterior.
+
+Listado (src/audio/sounds.js tiene también la descripción de cada uno):
+  Música ........ files/music/* (playlist) · music_tension (capa de poca vida de music_battle)
+  Cartas ........ card_move · card_draw · card_pick · card_drop · card_shuffle
+  Combate ....... attack · hit · hit_strong · hit_weak · defend · heal · status_good · status_bad
+  Habilidades ... ability (genérica) · ability_A · ability_V · ability_F (por tipo de carta)
+  Muerte/final .. death · win · lose
+  Objetos ....... item_use (siempre al sacarlo) + item_heal · item_damage · item_buff · item_debuff · item_draw · item_special
+                  (qué objeto usa qué categoría: ITEM_SOUND en sounds.js; una prueba avisa si añades un objeto sin categoría)
+  Turnos/avisos . turn_start · coin_flip · coin_land · countdown · warning
+
+Sonido nuevo: añade una entrada a SOUNDS (sounds.js) y el archivo; úsalo con sfx('id') o añádelo a battleSounds() (useBattleAudio.js).
+Poca vida (música tensa): AUDIO.LOW en sounds.js. Volúmenes del jugador: Opciones en partida (se guardan en la cuenta: profile.state.audio).
+El audio se suspende solo con la pestaña oculta y espera al primer toque del usuario (política de autoplay de los navegadores).

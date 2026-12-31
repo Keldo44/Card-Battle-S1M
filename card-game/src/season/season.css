@@ -1,0 +1,6 @@
+html[data-season] .text-neon { color: var(--season-accent); }
+html[data-season] .bg-neon { background-color: var(--season-accent); }
+.season-layer { position: fixed; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; }
+.season-layer span { position: absolute; top: -8%; opacity: .55; font-size: 20px; animation: season-fall linear infinite; }
+@keyframes season-fall { to { transform: translateY(115vh) rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .season-layer { display: none; } }
